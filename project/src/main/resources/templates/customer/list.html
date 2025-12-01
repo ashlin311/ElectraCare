@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer List</title>
+</head>
+<body>
+<h2>Customer List</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Contact</th>
+            <th>Meter No</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="customer : ${customers}">
+            <td th:text="${customer.customerId}"></td>
+            <td th:text="${customer.name}"></td>
+            <td th:text="${customer.address}"></td>
+            <td th:text="${customer.contact}"></td>
+            <td th:text="${customer.meterNo}"></td>
+            <td>
+                <a th:href="@{/customer/edit/{id}(id=${customer.customerId})}">Edit</a> |
+                <a th:href="@{/customer/delete/{id}(id=${customer.customerId})}" 
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<br/>
+<a th:href="@{/customer/add}">Add New Customer</a>
+<a th:href="@{/}">Back to Home</a>
+</body>
+</html>
+

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Bill</title>
+</head>
+<body>
+<h2>Edit Bill</h2>
+
+<form th:action="@{/bill/update}" th:object="${bill}" method="post">
+    <input type="hidden" th:field="*{billId}" />
+
+	<label>Customer ID:</label>
+		    <select th:field="*{customerId}" required>
+		        <option value="">-- Select Customer --</option>
+		        <option th:each="cust : ${customers}" 
+		                th:value="${cust.customerId}" 
+		                th:text="${cust.name} + ' (ID: ' + ${cust.customerId} + ')'">
+		        </option>
+		    </select>
+		  <br/>
+
+    <label>Units Consumed:</label>
+    <input type="number" step="0.01" th:field="*{unitsConsumed}" required /><br/>
+
+    <label>Due Date:</label>
+    <input type="date" th:field="*{dueDate}" required /><br/>
+
+    <button type="submit">Update Bill</button>
+</form>
+
+<a th:href="@{/bill}">Back to Bill List</a> | <a th:href="@{/}">Home</a>
+</body>
+</html>
