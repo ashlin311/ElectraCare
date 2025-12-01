@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill List</title>
+</head>
+<body>
+<h2>Bill List</h2>
+
+<a th:href="@{/bill/add}">Add New Bill</a> | 
+<a th:href="@{/}">Back to Home</a>
+<br><br>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Bill ID</th>
+            <th>Customer ID</th>
+            <th>Units Consumed</th>
+            <th>Amount</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="bill : ${bills}">
+            <td th:text="${bill.billId}"></td>
+            <td th:text="${bill.customerId}"></td>
+            <td th:text="${bill.unitsConsumed}"></td>
+            <td th:text="${bill.amount}"></td>
+            <td th:text="${#dates.format(bill.dueDate, 'dd-MM-yyyy')}"></td>
+            <td>
+                <a th:href="@{/bill/edit/{id}(id=${bill.billId})}">Edit</a> |
+                <a th:href="@{/bill/delete/{id}(id=${bill.billId})}" 
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+

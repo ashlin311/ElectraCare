@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Service Request</title>
+</head>
+<body>
+<h2>Add New Service Request</h2>
+
+<form th:action="@{/servicerequest/add}" th:object="${serviceRequest}" method="post">
+	<label>Customer ID:</label>
+		    <select th:field="*{customerId}" required>
+		        <option value="">-- Select Customer --</option>
+		        <option th:each="cust : ${customers}" 
+		                th:value="${cust.customerId}" 
+		                th:text="${cust.name} + ' (ID: ' + ${cust.customerId} + ')'">
+		        </option>
+		    </select>
+	<br/>
+
+    <label>Request Type:</label>
+	<select th:field="*{requestType}" required>
+	    <option value="">--Select Type--</option>
+	    <option value="Meter Issue">Meter Issue</option>
+	    <option value="Bill Discrepancy">Bill Discrepancy</option>
+	    <option value="Connection Problem">Connection Problem</option>
+	    <option value="New Connection">New Connection</option>
+	</select><br/>
+	
+    
+	<label>Status:</label>
+	<select th:field="*{status}" required>
+	    <option value="">--Select Status--</option>
+	    <option value="Pending">Pending</option>
+	    <option value="In Progress">In Progress</option>
+	    <option value="Completed">Completed</option>
+	</select><br/>
+
+    <button type="submit">Add Request</button>
+</form>
+
+<a th:href="@{/servicerequest}">Back to Request List</a> | 
+<a th:href="@{/}">Back to Home</a>
+</body>
+</html>

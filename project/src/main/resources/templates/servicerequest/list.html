@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Request List</title>
+</head>
+<body>
+<h2>Service Request List</h2>
+
+<a th:href="@{/servicerequest/add}">Add New Request</a> | 
+<a th:href="@{/}">Back to Home</a>
+<br><br>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Request ID</th>
+            <th>Customer ID</th>
+            <th>Request Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="req : ${serviceRequest}">
+            <td th:text="${req.requestId}"></td>
+            <td th:text="${req.customerId}"></td>
+            <td th:text="${req.requestType}"></td>
+            <td th:text="${req.status}"></td>
+            <td>
+                <a th:href="@{/servicerequest/edit/{id}(id=${req.requestId})}">Edit</a> |
+                <a th:href="@{/servicerequest/delete/{id}(id=${req.requestId})}" 
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

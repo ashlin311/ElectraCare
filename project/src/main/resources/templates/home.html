@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ElectraCare</title>
+</head>
+<body>
+    <h1>Welcome to ElectraCare</h1>
+
+    <p>
+        ElectraCare is an Electricity Department Management System designed to help manage
+        customers, billing, and service requests efficiently.
+    </p>
+
+    <h2>Modules</h2>
+    <ul>
+        <li><a th:href="@{/customer}">Customer Management</a></li>
+        <li><a th:href="@{/bill}">Billing System</a></li>
+        <li><a th:href="@{/servicerequest}">Service Requests</a></li>
+    </ul>
+
+    <hr>
+    <p>Developed using Spring Boot, JDBC, Thymeleaf, and MySQL.</p>
+</body>
+</html>
